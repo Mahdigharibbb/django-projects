@@ -1,0 +1,21 @@
+{% extends 'parent/base.html' %}
+{% block title %}user{% endblock %}
+{% load static %}
+{% block head %} {% endblock %}
+
+{% block content %}
+    <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ account_form.as_p }}
+    {{ user_form.as_p }}
+    </form>
+    <div>
+    <p>{{ user }}</p>
+    <p>{{ user2 }}</p>
+    {% for post in posts %}
+        <div><a href="{{ post.get_absolute_url }}">{{ post.title }}<br>
+            <img class="rounded-3" style="width: 30px; height: 30px;" src="{{ post.images.first.image_file.url }}" alt="{{ post.images.first.title }}"></a>
+        </div>
+    {% endfor %}
+    </div>
+{% endblock %}

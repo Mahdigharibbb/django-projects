@@ -1,0 +1,27 @@
+{#{% extends 'parent/base.html' %}#}
+{#{% block title %} new post {% endblock %}#}
+{#{% block content %}#}
+{##}
+{#    <form method="post">#}
+{#    {% csrf_token %}#}
+{#        {{ form.as_p }}#}
+{#    <input type="submit" value="ثبت پست">#}
+{#    </form>#}
+{#        <a href="{{ post.get_absolute_url }}"> بازگشت به پست </a>#}
+{#    {% if form.errors %}#}
+{#        !لطفا خطاهای زیر را اصلاح کنید#}
+{#        <br>#}
+{#        {% for field in form %}#}
+{#            {% if form.errors %}#}
+{#            	{% for error in field.errors %}#}
+{#            		{{ field.label }} : {{ error }}#}
+{#            	{% endfor %}#}
+{#            {% endif %}#}
+{#        {% endfor %}#}
+{#    {% endif %}#}
+{##}
+{#    {% if form.non_field_errors %}#}
+{#            {{ form.non_field_errors }}#}
+{#    {% endif %} #}
+{##}
+{#{% endblock %}#}
